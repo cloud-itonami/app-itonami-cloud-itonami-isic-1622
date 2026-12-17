@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic1622ConceptNode } from './Isic1622ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShopOperator {
+export namespace Isic1622CrosswalkEdge {
   export type PropertyKeys =
-    | 'active'
-    | 'certificationLevel'
-    | 'concernId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'displayName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'joinedAt'
-    | 'operatorId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actingOperator: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly flaggingOperator: $SingleLinkAccessor<SafetyConcern>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1622ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConcernId'
-     */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,21 +58,15 @@ export namespace ShopOperator {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +82,33 @@ export namespace ShopOperator {
     /**
      *   property status: active
      *
-     *   display name: 'JoinedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ShopOperator {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShopOperator, ShopOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1622CrosswalkEdge, Isic1622CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopOperator.Props = keyof ShopOperator.Props,
-  > = $Osdk.Instance<ShopOperator, OPTIONS, K>;
+    K extends keyof Isic1622CrosswalkEdge.Props = keyof Isic1622CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1622CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopOperator.Props = keyof ShopOperator.Props,
+    K extends keyof Isic1622CrosswalkEdge.Props = keyof Isic1622CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShopOperator extends $ObjectTypeDefinition {
+export interface Isic1622CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShopOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic1622CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShopOperator.ObjectSet;
-    props: ShopOperator.Props;
-    linksType: ShopOperator.Links;
-    strictProps: ShopOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'ShopOperator';
-    description: 'A qualified operator who runs the millwork shop plant operations and is accountable for governance decisions.';
-    displayName: 'Shop Operator';
+    objectSet: Isic1622CrosswalkEdge.ObjectSet;
+    props: Isic1622CrosswalkEdge.Props;
+    linksType: Isic1622CrosswalkEdge.Links;
+    strictProps: Isic1622CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1622CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1622 concepts to external registries.';
+    displayName: 'ISIC-1622 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface ShopOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actingOperator: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      flaggingOperator: $ObjectMetadata.Link<SafetyConcern, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1622ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConcernId'
-       */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,21 +193,15 @@ export interface ShopOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +217,33 @@ export interface ShopOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinedAt'
+       *   display name: 'MappingRelation'
        */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ShopOperator extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ShopOperator';
+    rid: 'ri.Isic1622CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShopOperator = {
+export const Isic1622CrosswalkEdge = {
   type: 'object',
-  apiName: 'ShopOperator',
+  apiName: 'Isic1622CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShopOperator',
+    rid: 'ri.Isic1622CrosswalkEdge',
   },
-} satisfies ShopOperator & { internalDoNotUseMetadata: { rid: string } } as ShopOperator;
+} satisfies Isic1622CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1622CrosswalkEdge;

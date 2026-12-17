@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1622SchemeEntry } from './Isic1622SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MillworkShipment {
+export namespace Isic1622Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destination'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'shipmentId'
-    | 'shippedAt'
-    | 'status'
-    | 'totalUnits'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightKg';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly includedBatches: ProductionBatch.ObjectSet;
-    readonly sourceBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1622SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Destination'
-     */
-    readonly destination: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace MillworkShipment {
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly shippedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalUnits'
+     *   display name: 'RootCid'
      */
-    readonly totalUnits: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,41 +118,41 @@ export namespace MillworkShipment {
     /**
      *   property status: active
      *
-     *   display name: 'WeightKg'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightKg: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MillworkShipment, MillworkShipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1622Receipt, Isic1622Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MillworkShipment.Props = keyof MillworkShipment.Props,
-  > = $Osdk.Instance<MillworkShipment, OPTIONS, K>;
+    K extends keyof Isic1622Receipt.Props = keyof Isic1622Receipt.Props,
+  > = $Osdk.Instance<Isic1622Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MillworkShipment.Props = keyof MillworkShipment.Props,
+    K extends keyof Isic1622Receipt.Props = keyof Isic1622Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MillworkShipment extends $ObjectTypeDefinition {
+export interface Isic1622Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MillworkShipment';
-  primaryKeyApiName: 'shipmentId';
+  apiName: 'Isic1622Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MillworkShipment.ObjectSet;
-    props: MillworkShipment.Props;
-    linksType: MillworkShipment.Links;
-    strictProps: MillworkShipment.StrictProps;
-    requiredProps: 'shipmentId';
-    apiName: 'MillworkShipment';
-    description: 'An outbound shipment of finished millwork components coordinated by the plant operations actor.';
-    displayName: 'Millwork Shipment';
+    objectSet: Isic1622Receipt.ObjectSet;
+    props: Isic1622Receipt.Props;
+    linksType: Isic1622Receipt.Links;
+    strictProps: Isic1622Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1622Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1622.';
+    displayName: 'ISIC-1622 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,37 +160,30 @@ export interface MillworkShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      includedBatches: $ObjectMetadata.Link<ProductionBatch, true>;
-      sourceBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1622SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Destination'
-       */
-      destination: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +205,39 @@ export interface MillworkShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'OntologyVerificationState'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippedAt'
+       *   display name: 'ReceiptId'
        */
-      shippedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalUnits'
+       *   display name: 'RootCid'
        */
-      totalUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,25 +253,25 @@ export interface MillworkShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightKg'
+       *   display name: 'VerifiedAt'
        */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MillworkShipment';
+    rid: 'ri.Isic1622Receipt';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MillworkShipment = {
+export const Isic1622Receipt = {
   type: 'object',
-  apiName: 'MillworkShipment',
+  apiName: 'Isic1622Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MillworkShipment',
+    rid: 'ri.Isic1622Receipt',
   },
-} satisfies MillworkShipment & { internalDoNotUseMetadata: { rid: string } } as MillworkShipment;
+} satisfies Isic1622Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1622Receipt;
