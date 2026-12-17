@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MillworkShipment } from './MillworkShipment.js';
-import type { EquipmentMaintenance } from './EquipmentMaintenance.js';
+import type { Isic1622SchemeEntry } from './Isic1622SchemeEntry.js';
+import type { Isic1622CrosswalkEdge } from './Isic1622CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,54 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isic1622ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'componentType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dimensionalSpec'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'loggedAt'
-    | 'maintenanceId'
-    | 'outputQuality'
-    | 'shipmentId'
-    | 'unitCount'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingShipment: $SingleLinkAccessor<MillworkShipment>;
-    readonly maintenanceEvent: $SingleLinkAccessor<EquipmentMaintenance>;
-    readonly shipments: MillworkShipment.ObjectSet;
+    readonly crosswalkEdges: Isic1622CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1622SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DimensionalSpec'
-     */
-    readonly dimensionalSpec: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,33 +91,33 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'HierarchyDepth'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maintenanceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputQuality'
+     *   display name: 'ParentConceptCode'
      */
-    readonly outputQuality: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shipmentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,35 +133,35 @@ export namespace ProductionBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1622ConceptNode, Isic1622ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isic1622ConceptNode.Props = keyof Isic1622ConceptNode.Props,
+  > = $Osdk.Instance<Isic1622ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isic1622ConceptNode.Props = keyof Isic1622ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isic1622ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic1622ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'ProductionBatch';
-    description: 'A logged batch of millwork components (doors, window frames, staircases, structural wood) with dimensional specs and output quality data.';
-    displayName: 'Millwork Production Batch';
+    objectSet: Isic1622ConceptNode.ObjectSet;
+    props: Isic1622ConceptNode.Props;
+    linksType: Isic1622ConceptNode.Links;
+    strictProps: Isic1622ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1622ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1622 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -163,44 +169,49 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingShipment: $ObjectMetadata.Link<MillworkShipment, false>;
-      maintenanceEvent: $ObjectMetadata.Link<EquipmentMaintenance, false>;
-      shipments: $ObjectMetadata.Link<MillworkShipment, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1622CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1622SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentType'
+       *   display name: 'CanonicalTargetId'
        */
-      componentType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DimensionalSpec'
-       */
-      dimensionalSpec: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,33 +233,33 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'HierarchyDepth'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceId'
+       *   display name: 'OntologyVerificationState'
        */
-      maintenanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputQuality'
+       *   display name: 'ParentConceptCode'
        */
-      outputQuality: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCount'
+       *   display name: 'SchemeEntryId'
        */
-      unitCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,21 +273,21 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isic1622ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isic1622ConceptNode = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isic1622ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isic1622ConceptNode',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isic1622ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1622ConceptNode;
